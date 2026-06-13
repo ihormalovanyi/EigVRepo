@@ -10,6 +10,11 @@ let package = Package(
             name: "EigV",
             targets: ["EigV"]
         ),
+        // Experimental GPU (Metal Performance Shaders) power iteration.
+        .library(
+            name: "EigVMetal",
+            targets: ["EigVMetal"]
+        ),
     ],
     targets: [
         .target(
@@ -19,6 +24,13 @@ let package = Package(
             ],
             linkerSettings: [
                 .linkedFramework("Accelerate")
+            ]
+        ),
+        .target(
+            name: "EigVMetal",
+            linkerSettings: [
+                .linkedFramework("Metal"),
+                .linkedFramework("MetalPerformanceShaders")
             ]
         ),
         .testTarget(
